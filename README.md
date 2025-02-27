@@ -1,0 +1,52 @@
+# Ai Backend
+
+## Overview
+
+This is a suite of applications that handle processing SEC filings for insights. The LLMs are local, you will need a powerful computer to run it.
+
+## Features
+
+- Gets sec tickers from SEC EDGAR, storing them in the db.
+- Gets the raw 10-K filings for all tickers in the db, storing them for processing.
+- Processes the raw 10-K filings into human-readable markdown files.
+- Runs a local LLM to get predefined insights from the processed filings.
+- Stores the responses in the db.
+
+## Getting Started
+
+### Prerequisites
+
+- Git
+- Python 3.10+
+- Ollama installed
+- For fast processing, a good NVIDIA GPU is recommended.
+- The environment variables from a team member.
+
+### Installation
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/Experiential-AI/ai-backend
+cd ai-backend
+```
+
+2. Run the setup script:
+
+Windows:
+
+```bash
+.\tools\install.bat
+```
+
+\*nix:
+
+```bash
+.\tools\install.sh
+```
+
+## Guides
+
+- [Architecture](.github/guides/architecture.md)
+- [Docker](.github/guides/docker.md)
+- [Usage](.github/guides/usage.md)

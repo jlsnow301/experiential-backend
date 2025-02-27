@@ -1,0 +1,23 @@
+[project]
+name = "experiential_ai_backend"
+version = "0.1.0"
+description = "Downloads and processes SEC filings via RAG"
+authors = [{ name = "jlsnow301", email = "jlsnow301@pm.me" }]
+dependencies = [
+    "beautifulsoup4==4.13.3",
+    "edgartools==3.11.5",
+    "llama-index-core==0.12.19",
+    "llama-index-embeddings-huggingface==0.5.1",
+    "llama-index-llms-ollama==0.5.2",
+    "llama-index-readers-file==0.4.5",
+    "llama-index-vector-stores-chroma==0.4.1",
+    "markdownify==0.14.1",
+    "ollama==0.4.7",
+    "psycopg[binary,pool]==3.2.5",
+    "python-dotenv==1.0.1",
+    "requests==2.32.3",
+    "ruff==0.9.7",
+    "torch==2.6.0 @ https://download.pytorch.org/whl/cu126",
+    "torchaudio==2.6.0 @ https://download.pytorch.org/whl/cu126",
+    "torchvision==0.21.0 @ https://download.pytorch.org/whl/cu126",
+]
