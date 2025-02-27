@@ -18,9 +18,11 @@ This is a suite of applications that handle processing SEC filings for insights.
 
 - Git
 - Python 3.10+
-- Ollama installed
-- For fast processing, a good NVIDIA GPU is recommended.
 - The environment variables from a team member.
+
+To run the LLM locally you will need:
+- [Ollama installed](https://www.ollama.com/download)
+- For fast processing, a good NVIDIA GPU is recommended.
 
 ### Installation
 
