@@ -27,8 +27,8 @@ This is a suite of applications that handle processing SEC filings for insights.
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/Experiential-AI/ai-backend
-cd ai-backend
+git clone https://github.com/jlsnow301/experiential-backend
+cd experiential-backend
 ```
 
 2. Run the setup script:
