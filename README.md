@@ -49,6 +49,7 @@ Windows:
 
 ## Guides
 
+- [Contributing](.github/guides/contributing.md)
 - [Architecture](.github/guides/architecture.md)
 - [Docker](.github/guides/docker.md)
 - [Usage](.github/guides/usage.md)
