@@ -7,7 +7,6 @@ https://docs.llamaindex.ai/en/stable/
 """
 
 import chromadb
-import torch
 from llama_index.core import (
     Settings,
     SimpleDirectoryReader,
@@ -15,22 +14,10 @@ from llama_index.core import (
     VectorStoreIndex,
 )
 from llama_index.core.query_engine import BaseQueryEngine
-from llama_index.embeddings.huggingface import HuggingFaceEmbedding
-from llama_index.llms.ollama import Ollama
+from llama_index.llms.openai import OpenAI
 from llama_index.vector_stores.chroma import ChromaVectorStore
 
-from common.contants import env
-
-# Settings control global defaults
-Settings.chunk_size = 1024
-Settings.chunk_overlap = 200
-Settings.embed_model = HuggingFaceEmbedding(model_name="BAAI/bge-large-en-v1.5")
-Settings.llm = Ollama(
-    model=env["MODEL"],
-    request_timeout=30.0,
-    device="cuda" if torch.cuda.is_available() else "cpu",
-)
-Settings.llm.system_prompt = env["SYSTEM_PROMPT"]
+Settings.llm = OpenAI(model="gpt-4")
 
 
 def create_query_engine(

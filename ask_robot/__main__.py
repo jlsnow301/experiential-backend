@@ -8,7 +8,6 @@ Resource intensive. Requires ollama to be running.
 import sys
 
 import common.db_select as db
-from ask_robot.check_ollama import is_ollama_running
 from ask_robot.queries import get_queries
 from ask_robot.schema import SELECT_COMPANIES
 from ask_robot.start import process_company
@@ -19,9 +18,6 @@ from common.log import log_error, log_success, log_warn
 # System layer
 def main():
     """For each ticker without responses, create an agent and ask the queries."""
-    if not is_ollama_running():
-        log_error("Ollama is not running")
-        sys.exit(1)
 
     agent_limit = env["LLM_PROCESS_LIMIT"]
     queries = get_queries()
@@ -39,6 +35,7 @@ def main():
 
     completed = 0
     failed = 0
+
     for company in companies:
         print(f"Processing {company['ticker']}")
 

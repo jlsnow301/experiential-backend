@@ -5,6 +5,8 @@ SELECT
     filing_date
 FROM
     company_tickers
+WHERE
+    ticker = 'AMZN'
 """
 
 FLAG_COMPANIES = """

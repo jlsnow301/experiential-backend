@@ -25,7 +25,6 @@ modules_to_run: List[Module] = [
         "args": ["--prune"],
         "should_run": lambda: has_files("processing"),
     },
-    {"name": "start_ollama", "args": [], "should_run": lambda: has_files("data")},
     {"name": "ask_robot", "args": [], "should_run": lambda: has_files("data")},
 ]
 

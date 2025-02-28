@@ -5,7 +5,7 @@ SELECT
 FROM
     company_tickers
 WHERE
-    filing_date IS NULL
+    ticker = 'AMZN'
 """
 
 RESPONSES_TABLE = """

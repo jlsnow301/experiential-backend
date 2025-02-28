@@ -3,7 +3,6 @@ import os
 import chromadb
 
 from ask_robot.agent import create_query_engine
-from ask_robot.store import upsert_responses
 from common.path_utils import get_filing_date
 from common.types import Company
 
@@ -53,4 +52,6 @@ def process_company(company: Company, queries: dict[str, str]):
         print(f"Missing responses for {ticker}")
         return
 
-    upsert_responses(responses, company, filing_date)
+    for resp in responses.items():
+        print(f"{resp[0]}: {resp[1]}")
+    # upsert_responses(responses, company, filing_date)
