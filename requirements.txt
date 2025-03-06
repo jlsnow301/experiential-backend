@@ -1,8 +1,3 @@
---index-url https://download.pytorch.org/whl/cu126
-torch==2.6.0
-torchvision==0.21.0
-torchaudio==2.6.0
-
 --index-url https://pypi.org/simple
 # Environment
 python-dotenv==1.0.1
@@ -11,17 +6,6 @@ ruff==0.9.7
 # Postgres
 psycopg[binary,pool]==3.2.5
 requests==2.32.3
-
-# LLM
-ollama==0.4.7
-llama-index==0.12.21
-llama-index-core==0.12.19
-llama-index-readers-file==0.4.5
-llama-index-llms-ollama==0.5.2
-llama-index-llms-openai==0.3.25
-llama-index-embeddings-openai==0.3.1
-llama-index-embeddings-huggingface==0.5.1
-llama-index-vector-stores-chroma==0.4.1
 
 # SEC
 edgartools==3.11.5
