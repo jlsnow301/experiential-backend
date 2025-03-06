@@ -1,8 +1,5 @@
 # Start with Pytorch base image
-FROM pytorch/pytorch:2.6.0-cuda12.6-cudnn9-runtime
-
-# Install system dependencies
-RUN apt-get update && apt-get install -y curl
+FROM python:3.11.11-slim
 
 # Set working directory
 WORKDIR /app
@@ -10,12 +7,7 @@ WORKDIR /app
 # Copy application code
 COPY . .
 
-# Install Python dependencies, excluding torch-related packages
-RUN sed -n '/^# Environment/,$p' requirements.txt > requirements_no_torch.txt && \
-    pip3 install --no-cache-dir -r requirements_no_torch.txt
-
-# Set environment variables
-ENV NVIDIA_VISIBLE_DEVICES=all
-ENV NVIDIA_DRIVER_CAPABILITIES=compute,utility
+# Install Python dependencies
+RUN pip3 install --no-cache-dir -r requirements.txt
 
 CMD ["python3", "-u", "app.py"]
