@@ -1,6 +1,6 @@
 # Usage
 
-To run the app in its intended oder, `py -m app.py`.
+To run the app in its intended order, `py -m app.py`.
 You can also run each module individually:
 
 ### Fetching SEC tickers
