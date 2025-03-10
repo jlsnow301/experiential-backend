@@ -1,20 +1,3 @@
-from pathlib import Path
-from dotenv import load_dotenv, dotenv_values
-import os
-
-# Get the parent directory of the project
-parent_dir = Path(__file__).parent.parent
-
-# Load the .env file into the environment so os.getenv can access the variables globally
-load_dotenv(parent_dir / ".env")
-
-# Load the .env variables into a dictionary for local use
-env = dotenv_values(parent_dir / ".env")
-
-# Now you can access the environment variables globally and locally
-api_key = os.getenv("OPENAI_API_KEY")  # Using os.getenv for global access
-database_url = env.get("DATABASE_URL")
-
 # Non-sensitive environment variables.
 env = {
     # LLM queries

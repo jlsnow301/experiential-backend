@@ -7,6 +7,8 @@ https://docs.llamaindex.ai/en/stable/
 """
 
 import chromadb
+from pathlib import Path
+from dotenv import dotenv_values
 from llama_index.core import (
     Settings,
     SimpleDirectoryReader,
@@ -16,9 +18,21 @@ from llama_index.core import (
 from llama_index.core.query_engine import BaseQueryEngine
 from llama_index.llms.openai import OpenAI
 from llama_index.vector_stores.chroma import ChromaVectorStore
+from llama_index.embeddings.openai import OpenAIEmbedding
 
-Settings.llm = OpenAI(model="gpt-4")
+# Load environment variables
+parent_dir = Path(__file__).parent.parent
+env = dotenv_values(parent_dir / ".env")
 
+api_key = env.get("OPENAI_API_KEY")
+
+# Ensure the API key is set
+if not api_key:
+    raise ValueError("OPENAI_API_KEY environment variable is not set")
+
+# Set both LLM and embedding model with the API key
+Settings.llm = OpenAI(model="gpt-4", api_key=api_key)
+Settings.embed_model = OpenAIEmbedding(model="text-embedding-ada-002", api_key=api_key)
 
 def create_query_engine(
     ticker: str, files: list[str], chroma_client: chromadb.Client
@@ -40,3 +54,5 @@ def create_query_engine(
     )
 
     return query_engine
+
+
