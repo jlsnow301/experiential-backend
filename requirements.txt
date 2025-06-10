@@ -4,7 +4,7 @@ ruff==0.9.7
 
 # Postgres
 psycopg[binary,pool]==3.2.5
-requests==2.32.3
+requests==2.32.4
 
 # LLM 
 llama-index-core==0.12.21 
